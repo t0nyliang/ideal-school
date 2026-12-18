@@ -281,6 +281,142 @@ audio { width: 100%; margin: 0.5rem 0 1rem; }
   .hub-center { margin-left: 0; border: 2px solid var(--accent); margin-bottom: 0.5rem; }
 }
 
+/* Step flows (simple process diagrams) */
+.diagram { margin: 1.6rem 0 2rem; }
+.diagram-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+}
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: stretch;
+}
+.flow li {
+  flex: 1;
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.flow li + li { margin-left: 1.8rem; }
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  left: -1.55rem;
+  top: 50%;
+  width: 1.1rem;
+  border-top: 2px solid var(--accent);
+}
+.flow li + li::after {
+  content: "";
+  position: absolute;
+  left: -0.6rem;
+  top: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-left: 6px solid var(--accent);
+  border-right: 0;
+}
+.flow.ours li { background: var(--tint); border-color: var(--accent); }
+.flow-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.35rem;
+}
+.flow-label.ours { color: var(--accent-ink); }
+
+@media (max-width: 640px) {
+  .flow { flex-direction: column; }
+  .flow li + li { margin-left: 0; margin-top: 1.6rem; }
+  .flow li + li::before { left: 50%; top: -1.4rem; width: 0; height: 1rem; border-top: 0; border-left: 2px solid var(--accent); }
+  .flow li + li::after { left: calc(50% - 4px); top: -0.5rem; border: 5px solid transparent; border-top: 6px solid var(--accent); border-bottom: 0; }
+}
+
+/* Fork diagram (curriculum pathways) */
+.fork {
+  display: grid;
+  grid-template-columns: 1fr 56px 1.1fr;
+  align-items: stretch;
+}
+.fork-start {
+  align-self: center;
+  background: var(--tint);
+  border: 2px solid var(--accent);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.fork-start strong, .fork-ends strong { display: block; font-family: var(--serif); font-size: 1rem; }
+.fork svg { width: 100%; height: 100%; }
+.fork svg path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.fork-ends { display: grid; grid-auto-rows: 1fr; gap: 0.6rem; }
+.fork-ends div {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.fork-note { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
+@media (max-width: 640px) {
+  .fork { grid-template-columns: 1fr; }
+  .fork svg { display: none; }
+  .fork-ends { margin: 0.8rem 0 0 1rem; padding-left: 0.8rem; border-left: 2px solid var(--accent); }
+}
+
+/* Two-column split (used for / never used for) */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.split > div { border: 1px solid var(--rule); background: var(--paper); padding: 0.9rem 1rem; }
+.split > div:first-child { background: var(--tint); border-color: var(--accent); }
+.split ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+.split .flow-label { margin-bottom: 0.5rem; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+/* Simple tables */
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 1.2rem 0 1.6rem;
+}
+.simple-table caption {
+  text-align: left;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.simple-table th, .simple-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.simple-table thead th {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  border-bottom: 2px solid var(--accent);
+}
+.simple-table tbody th { font-weight: 600; width: 38%; }
+
 /* Sources */
 .sources { padding-left: 0; list-style: none; }
 .sources li {
@@ -327,3 +463,4 @@ audio { width: 100%; margin: 0.5rem 0 1rem; }
   main { padding-top: 1.8rem; }
   .pager { flex-direction: column; }
 }
+.simple-table.plain tbody th { font-weight: 400; }
