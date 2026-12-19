@@ -80,6 +80,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0.3rem 0.8rem;
   cursor: pointer;
 }
+.site-nav { flex-basis: 100%; }
 .site-nav ul {
   list-style: none;
   margin: 0;
