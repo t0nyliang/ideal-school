@@ -87,6 +87,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 0.15rem 1.1rem;
 }
 .site-nav a {
